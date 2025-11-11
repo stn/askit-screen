@@ -1,0 +1,18 @@
+[package]
+name = "askit-screen"
+version = "0.1.0"
+edition = "2024"
+authors = ["Akira Ishino <akira@lumilab.jp>"]
+license = "Apache-2.0 OR MIT"
+
+[dependencies]
+agent-stream-kit = "0.8"
+base64 = "0.22.1"
+chrono = "0.4.42"
+image = "0.25.8"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+xcap = "0.7.1"
+
+[patch.crates-io]
+agent-stream-kit = { path = "../agent-stream-kit/agent-stream-kit" }
