@@ -10,6 +10,8 @@ use agent_stream_kit::{
 use photon_rs::PhotonImage;
 use xcap::Monitor;
 
+use crate::screen;
+
 // struct Screenshot {
 //     timestamp: DateTime<Utc>,
 //     monitor: u32,
@@ -217,6 +219,17 @@ impl AsAgent for ScreenCaptureAgent {
         //     image,
         //     image_id: image_id.clone(),
         // };
+
+        // hardcode for now
+        let width = screenshot.get_width();
+        let height = screenshot.get_height();
+        let screenshot = photon_rs::transform::resize(
+            &screenshot,
+            width / 4,
+            height / 4,
+            photon_rs::transform::SamplingFilter::Nearest,
+        );
+
         let data = AgentData::image(screenshot);
         self.try_output(ctx, PIN_IMAGE, data)?;
 
